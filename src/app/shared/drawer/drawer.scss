@@ -1,64 +1,58 @@
-.drawer-dialog {
-  box-sizing: border-box;
+.drawer-backdrop {
   position: fixed;
-  inset: 0 0 0 auto;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  inline-size: min(28rem, 100%);
-  max-inline-size: 100%;
-  block-size: 100vh;
-  block-size: 100dvh;
-  max-block-size: none;
-  overflow: hidden;
-  background: var(--p-content-background, #fff);
-  color: var(--p-text-color, #172033);
-  box-shadow: -12px 0 36px rgb(15 23 42 / .25);
+  inset: 0;
+  background: rgba(15, 23, 42, 0.5);
+  display: flex;
+  justify-content: flex-end;
+  z-index: 60;
+  backdrop-filter: blur(2px);
 }
-
-.drawer-dialog::backdrop { background: rgb(15 23 42 / .6); }
-
 .drawer-panel {
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto;
-  block-size: 100%;
-}
-
-.drawer-header,
-.drawer-footer {
-  padding: .9rem 1rem;
-  border-color: var(--p-content-border-color, #cbd5e1);
+  background: #ffffff;
+  width: 100%;
+  max-width: 420px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -10px 0 30px rgba(0, 0, 0, 0.15);
 }
 .drawer-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: .75rem;
-  border-block-end: 1px solid var(--p-content-border-color, #cbd5e1);
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid #e2e8f0;
 }
-.drawer-title { min-inline-size: 0; font-weight: 650; }
-.drawer-footer {
-  border-block-start: 1px solid var(--p-content-border-color, #cbd5e1);
-  padding-block-end: max(.9rem, env(safe-area-inset-bottom));
+.header-slot {
+  font-weight: 600;
+  font-size: 1.125rem;
+  color: #0f172a;
 }
 .drawer-body {
-  min-block-size: 0;
-  padding: 1rem;
-  overflow: auto;
-  overscroll-behavior: contain;
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.5rem;
+}
+.drawer-footer {
+  padding: 1rem 1.5rem;
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+.drawer-footer:empty {
+  display: none;
 }
 .close-btn {
-  flex: none;
-  min-inline-size: 2.75rem;
-  min-block-size: 2.75rem;
-  border: 1px solid currentColor;
-  border-radius: .5rem;
   background: transparent;
-  color: inherit;
-  font: inherit;
+  border: none;
+  font-size: 1.125rem;
   cursor: pointer;
+  color: #64748b;
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
 }
 .close-btn:focus-visible {
-  outline: 2px solid currentColor;
+  outline: 2px solid #0284c7;
   outline-offset: 2px;
 }

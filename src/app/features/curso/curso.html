@@ -37,37 +37,16 @@
 
   <div class="curso-card">
     <h2>Drawer Lateral Reutilizable (Sheet) con model(), Multi-Slot ng-content y Bloqueo de Scroll</h2>
-    <button type="button" aria-haspopup="dialog" (click)="openFilters()">Abrir filtros</button>
-    <p role="status">
-      Filtros aplicados: {{ appliedFilters().category }} · {{ appliedFilters().availability }}.
-    </p>
+    <button type="button" (click)="filtersOpen.set(true)">
+      Abrir filtros
+    </button>
+
     <app-drawer [(isOpen)]="filtersOpen" ariaLabel="Filtros de catálogo">
       <span drawer-header>Filtrar resultados</span>
-      <form id="catalog-filters-form" (ngSubmit)="applyFilters()">
-        <div>
-          <label for="catalog-category">Categoría</label>
-          <select id="catalog-category" name="category" [(ngModel)]="draftFilters.category">
-            <option>Todas</option>
-            <option>Electrónica</option>
-            <option>Accesorios</option>
-          </select>
-        </div>
-        <div>
-          <label for="catalog-availability">Disponibilidad</label>
-          <select
-            id="catalog-availability"
-            name="availability"
-            [(ngModel)]="draftFilters.availability"
-          >
-            <option>Cualquiera</option>
-            <option>En stock</option>
-            <option>Agotado</option>
-          </select>
-        </div>
-      </form>
-      <div drawer-footer class="filter-actions">
+      <p>Aquí va el formulario de filtros con scroll independiente.</p>
+      <div drawer-footer>
         <button type="button" (click)="filtersOpen.set(false)">Cancelar</button>
-        <button type="submit" form="catalog-filters-form">Aplicar</button>
+        <button type="button" (click)="applyFilters()">Aplicar</button>
       </div>
     </app-drawer>
   </div>

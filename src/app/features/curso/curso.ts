@@ -85,21 +85,9 @@ export class Curso {
   }
   /* Fin */
 
-  readonly filtersOpen = signal(false);
-  readonly appliedFilters = signal({
-    category: 'Todas',
-    availability: 'Cualquiera',
-  });
-
-  draftFilters = { ...this.appliedFilters() };
-
-  openFilters(): void {
-    this.draftFilters = { ...this.appliedFilters() };
-    this.filtersOpen.set(true);
-  }
+  readonly filtersOpen = signal<boolean>(false);
 
   applyFilters(): void {
-    this.appliedFilters.set({ ...this.draftFilters });
     this.filtersOpen.set(false);
   }
 }
