@@ -6,11 +6,13 @@ import { SettingsModal } from './settings-modal/settings-modal';
 import { DialogService } from './dialog/dialog.service';
 import { DialogComponent, EditProfileData } from './dialog/dialog';
 //import { FeeRulesMaintenanceComponent } from './fee-rules-maintenance/fee-rules-maintenance.component';
+import { FilterDrawerComponent } from '../../shared/filters/filter-drawer.component';
+import { AllyPrefs } from '../../shared/ally-prefs/ally-prefs';
 
 @Component({
   selector: 'app-curso',
   standalone: true,
-  imports: [CommonModule, ConfirmModal, SettingsModal],
+  imports: [CommonModule, ConfirmModal, SettingsModal, FilterDrawerComponent, AllyPrefs],
   templateUrl: './curso.html',
   styleUrl: './curso.scss',
 })
@@ -22,7 +24,6 @@ export class Curso {
    */
   readonly modalService = inject(ModalService);
   /* Fin */
-
 
   /**
    * TODO: Implementar un modal de Directiva Standalone de Focus Trap para Diálogos y Drawers
@@ -44,7 +45,6 @@ export class Curso {
     this.settingsTrigger?.focus();
   }
   /* Fin */
-
 
   /**
    * TODO: Implementar un servicio de diálogos dinámicos con InjectionToken y Standalone

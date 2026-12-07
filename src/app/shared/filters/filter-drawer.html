@@ -1,0 +1,69 @@
+<section style="padding: 1.5rem">
+  <button
+    #triggerBtn
+    type="button"
+    pButton
+    icon="pi pi-filter"
+    [attr.aria-expanded]="drawerOpen()"
+    aria-controls="filters-drawer"
+    (click)="openDrawer()"
+  >
+    <span pButtonLabel>
+      Filtros
+      @if (store.activeFilterCount() > 0) {
+        ({{ store.activeFilterCount() }})
+      }
+    </span>
+  </button>
+
+  <ul aria-live="polite" style="margin-top: 1rem">
+    @for (item of store.filteredProducts(); track item.id) {
+      <li>{{ item.name }} — {{ item.category }}</li>
+    } @empty {
+      <li>No hay resultados con los filtros actuales.</li>
+    }
+  </ul>
+</section>
+
+<p-drawer
+  id="filters-drawer"
+  [(visible)]="drawerOpen"
+  header="Filtrar recursos"
+  position="right"
+  [modal]="true"
+  [closeOnEscape]="true"
+  (onHide)="restoreFocus()"
+>
+  <fieldset class="filter-group">
+    <legend>Categoría</legend>
+    @for (cat of store.categories; track cat) {
+      <label class="filter-option">
+        <input
+          type="checkbox"
+          [checked]="store.selectedCategories().includes(cat)"
+          (change)="store.toggleCategory(cat)"
+        />
+        <span>{{ cat }}</span>
+      </label>
+    }
+  </fieldset>
+
+  <label class="filter-option">
+    <input
+      type="checkbox"
+      [checked]="store.onlyInStock()"
+      (change)="store.toggleInStock($any($event.target).checked)"
+    />
+    <span>Solo disponibles</span>
+  </label>
+
+  <div class="drawer-actions">
+    <p-button
+      label="Limpiar filtros"
+      severity="secondary"
+      [disabled]="store.activeFilterCount() === 0"
+      (onClick)="store.resetFilters()"
+    />
+    <p-button label="Ver resultados" (onClick)="drawerOpen.set(false)" />
+  </div>
+</p-drawer>

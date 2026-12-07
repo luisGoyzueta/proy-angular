@@ -1,0 +1,78 @@
+<section style="padding: 1.5rem">
+  <button
+    #openBtn
+    type="button"
+    pButton
+    icon="pi pi-sliders-h"
+    label="Accesibilidad"
+    [attr.aria-expanded]="open()"
+    aria-controls="a11y-drawer"
+    (click)="open.set(true)"
+  ></button>
+</section>
+
+<p-drawer
+  id="a11y-drawer"
+  [(visible)]="open"
+  header="Preferencias de accesibilidad"
+  position="right"
+  [modal]="true"
+  (onHide)="restoreFocus()"
+>
+  <p class="sr-only" aria-live="polite" aria-atomic="true">
+    {{ statusAnnouncement() }}
+  </p>
+
+  <p-tabs value="reading">
+    <p-tablist>
+      <p-tab value="reading">Lectura y texto</p-tab>
+      <p-tab value="motion">Contraste y movimiento</p-tab>
+    </p-tablist>
+
+    <p-tabpanels>
+      <p-tabpanel value="reading">
+        <fieldset class="prefs-fieldset">
+          <legend>Tamaño de texto</legend>
+          @for (option of fontOptions; track option.value) {
+            <label class="prefs-option">
+              <input
+                type="radio"
+                name="fontScale"
+                [checked]="prefs.fontScale() === option.value"
+                (change)="prefs.fontScale.set(option.value)"
+              />
+              <span>{{ option.label }}</span>
+            </label>
+          }
+        </fieldset>
+      </p-tabpanel>
+
+      <p-tabpanel value="motion">
+        <div style="display: grid; gap: 0.75rem; padding-top: 0.75rem">
+          <label class="prefs-option">
+            <input
+              type="checkbox"
+              [checked]="prefs.highContrast()"
+              (change)="prefs.highContrast.set($any($event.target).checked)"
+            />
+            <span>Modo de alto contraste</span>
+          </label>
+
+          <label class="prefs-option">
+            <input
+              type="checkbox"
+              [checked]="prefs.reducedMotion()"
+              (change)="prefs.reducedMotion.set($any($event.target).checked)"
+            />
+            <span>Reducir animaciones y transiciones</span>
+          </label>
+        </div>
+      </p-tabpanel>
+    </p-tabpanels>
+  </p-tabs>
+
+  <div style="margin-top: 1.5rem; display: flex; justify-content: space-between">
+    <p-button label="Restablecer valores" severity="secondary" (onClick)="prefs.reset()" />
+    <p-button label="Listo" (onClick)="open.set(false)" />
+  </div>
+</p-drawer>
