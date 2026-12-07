@@ -1,0 +1,64 @@
+.drawer-dialog {
+  box-sizing: border-box;
+  position: fixed;
+  inset: 0 0 0 auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  inline-size: min(28rem, 100%);
+  max-inline-size: 100%;
+  block-size: 100vh;
+  block-size: 100dvh;
+  max-block-size: none;
+  overflow: hidden;
+  background: var(--p-content-background, #fff);
+  color: var(--p-text-color, #172033);
+  box-shadow: -12px 0 36px rgb(15 23 42 / .25);
+}
+
+.drawer-dialog::backdrop { background: rgb(15 23 42 / .6); }
+
+.drawer-panel {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  block-size: 100%;
+}
+
+.drawer-header,
+.drawer-footer {
+  padding: .9rem 1rem;
+  border-color: var(--p-content-border-color, #cbd5e1);
+}
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  border-block-end: 1px solid var(--p-content-border-color, #cbd5e1);
+}
+.drawer-title { min-inline-size: 0; font-weight: 650; }
+.drawer-footer {
+  border-block-start: 1px solid var(--p-content-border-color, #cbd5e1);
+  padding-block-end: max(.9rem, env(safe-area-inset-bottom));
+}
+.drawer-body {
+  min-block-size: 0;
+  padding: 1rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.close-btn {
+  flex: none;
+  min-inline-size: 2.75rem;
+  min-block-size: 2.75rem;
+  border: 1px solid currentColor;
+  border-radius: .5rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.close-btn:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}

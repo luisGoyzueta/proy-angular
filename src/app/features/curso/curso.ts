@@ -1,4 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { ModalService } from './confirm-modal/modal.service';
 import { ConfirmModal } from './confirm-modal/confirm-modal';
@@ -9,11 +10,23 @@ import { DialogComponent, EditProfileData } from './dialog/dialog';
 import { FilterDrawerComponent } from '../../shared/filters/filter-drawer.component';
 import { AllyPrefs } from '../../shared/ally-prefs/ally-prefs';
 import { Search } from '../search/search';
+import { ReservationCancel } from '../reservation-cancel/reservation-cancel';
+import { Drawer } from '../../shared/drawer/drawer';
 
 @Component({
   selector: 'app-curso',
   standalone: true,
-  imports: [CommonModule, ConfirmModal, SettingsModal, FilterDrawerComponent, AllyPrefs, Search],
+  imports: [
+    CommonModule,
+    FormsModule,
+    ConfirmModal,
+    SettingsModal,
+    FilterDrawerComponent,
+    AllyPrefs,
+    Search,
+    ReservationCancel,
+    Drawer,
+  ],
   templateUrl: './curso.html',
   styleUrl: './curso.scss',
 })
@@ -71,4 +84,22 @@ export class Curso {
     });
   }
   /* Fin */
+
+  readonly filtersOpen = signal(false);
+  readonly appliedFilters = signal({
+    category: 'Todas',
+    availability: 'Cualquiera',
+  });
+
+  draftFilters = { ...this.appliedFilters() };
+
+  openFilters(): void {
+    this.draftFilters = { ...this.appliedFilters() };
+    this.filtersOpen.set(true);
+  }
+
+  applyFilters(): void {
+    this.appliedFilters.set({ ...this.draftFilters });
+    this.filtersOpen.set(false);
+  }
 }

@@ -1,0 +1,29 @@
+<dialog
+  #dialog
+  class="drawer-dialog"
+  [attr.aria-label]="ariaLabel()"
+  aria-modal="true"
+  (cancel)="onEscape($event)"
+  (pointerdown)="startedOnBackdrop = $event.target === dialog"
+  (click)="onBackdropClick($event, dialog)"
+>
+  <div class="drawer-panel">
+    <header class="drawer-header">
+      <div class="drawer-title">
+        <ng-content select="[drawer-header]"></ng-content>
+      </div>
+
+      <button type="button" class="close-btn" aria-label="Cerrar panel" autofocus (click)="close()">
+        ✕
+      </button>
+    </header>
+
+    <div class="drawer-body">
+      <ng-content></ng-content>
+    </div>
+
+    <footer class="drawer-footer">
+      <ng-content select="[drawer-footer]"></ng-content>
+    </footer>
+  </div>
+</dialog>

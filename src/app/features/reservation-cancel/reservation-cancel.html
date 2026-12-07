@@ -1,0 +1,35 @@
+<section aria-labelledby="exercise-06-title">
+  <h2 id="exercise-06-title">Ejercicio 6 · Cancelación de reserva</h2>
+
+  <button
+    #opener
+    type="button"
+    [attr.aria-disabled]="pending() || cancelled() ? 'true' : null"
+    (click)="open()"
+  >
+    Cancelar reserva R-204
+  </button>
+
+  <p role="status">{{ pageStatus() }}</p>
+
+  <dialog
+    #dialog
+    aria-labelledby="exercise-06-dialog-title"
+    aria-describedby="exercise-06-dialog-summary"
+    (close)="restoreFocus()"
+  >
+    <h3 id="exercise-06-dialog-title">Cancelar reserva R-204</h3>
+    <p id="exercise-06-dialog-summary">Esta acción no se puede deshacer.</p>
+
+    <p role="status">{{ pending() ? 'Cancelando reserva…' : '' }}</p>
+    <p role="alert">{{ error() }}</p>
+
+    <button type="button" autofocus (click)="dialog.close()">
+      {{ pending() ? 'Cerrar diálogo' : 'Cerrar sin cancelar' }}
+    </button>
+
+    <button type="button" (click)="confirm()" [attr.aria-disabled]="pending() ? 'true' : null">
+      {{ error() ? 'Reintentar' : 'Confirmar cancelación' }}
+    </button>
+  </dialog>
+</section>
