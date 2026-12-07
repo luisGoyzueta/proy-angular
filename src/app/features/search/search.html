@@ -1,0 +1,45 @@
+<section style="padding: 1.5rem; max-width: 460px; display: grid; gap: 1rem">
+  <div>
+    <label for="ds-component-search" style="display: block; margin-bottom: 0.4rem">
+      Buscar componente del Design System
+    </label>
+
+    <p-autocomplete
+      inputId="ds-component-search"
+      [(ngModel)]="selectedItem"
+      [suggestions]="suggestions()"
+      (completeMethod)="onSearch($event)"
+      optionLabel="name"
+      [dropdown]="true"
+      placeholder="Ej. Dialog, Overlay..."
+      [style]="{ width: '100%' }"
+    >
+      <ng-template #item let-comp>
+        <div class="suggestion-row">
+          <span>{{ comp.name }}</span>
+          <span class="suggestion-badge">{{ comp.category }}</span>
+        </div>
+      </ng-template>
+    </p-autocomplete>
+  </div>
+
+  <p class="sr-only" aria-live="polite" aria-atomic="true">
+    {{ resultAnnouncement() }}
+  </p>
+
+  @if (selectedObject(); as comp) {
+    <article class="result-card">
+      <strong>{{ comp.name }}</strong>
+      <span>Categoría: {{ comp.category }}</span>
+      <span>Accesibilidad WCAG: {{ comp.wcagReady ? 'Verificada' : 'En revisión' }}</span>
+      <div>
+        <p-button
+          label="Limpiar selección"
+          severity="secondary"
+          size="small"
+          (onClick)="clearSelection()"
+        />
+      </div>
+    </article>
+  }
+</section>

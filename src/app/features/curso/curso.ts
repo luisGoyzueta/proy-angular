@@ -8,11 +8,12 @@ import { DialogComponent, EditProfileData } from './dialog/dialog';
 //import { FeeRulesMaintenanceComponent } from './fee-rules-maintenance/fee-rules-maintenance.component';
 import { FilterDrawerComponent } from '../../shared/filters/filter-drawer.component';
 import { AllyPrefs } from '../../shared/ally-prefs/ally-prefs';
+import { Search } from '../search/search';
 
 @Component({
   selector: 'app-curso',
   standalone: true,
-  imports: [CommonModule, ConfirmModal, SettingsModal, FilterDrawerComponent, AllyPrefs],
+  imports: [CommonModule, ConfirmModal, SettingsModal, FilterDrawerComponent, AllyPrefs, Search],
   templateUrl: './curso.html',
   styleUrl: './curso.scss',
 })
