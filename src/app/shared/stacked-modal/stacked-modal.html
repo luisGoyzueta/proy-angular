@@ -1,0 +1,25 @@
+<div
+  class="modal-backdrop"
+  [style.z-index]="zIndex()"
+  [attr.inert]="!isTop() ? '' : null"
+  (click)="onBackdropClick()"
+>
+  <div
+    class="modal-card"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-label]="title()"
+    (click)="$event.stopPropagation()"
+  >
+    <header class="modal-header">
+      <h2>{{ title() }}</h2>
+      <button #closeBtn type="button" class="close-btn" aria-label="Cerrar" (click)="closed.emit()">
+        ✕
+      </button>
+    </header>
+
+    <div class="modal-body">
+      <ng-content />
+    </div>
+  </div>
+</div>

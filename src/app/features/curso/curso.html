@@ -36,10 +36,10 @@
   </div>
 
   <div class="curso-card">
-    <h2>Drawer Lateral Reutilizable (Sheet) con model(), Multi-Slot ng-content y Bloqueo de Scroll</h2>
-    <button type="button" (click)="filtersOpen.set(true)">
-      Abrir filtros
-    </button>
+    <h2>
+      Drawer Lateral Reutilizable (Sheet) con model(), Multi-Slot ng-content y Bloqueo de Scroll
+    </h2>
+    <button type="button" (click)="filtersOpen.set(true)">Abrir filtros</button>
 
     <app-drawer [(isOpen)]="filtersOpen" ariaLabel="Filtros de catálogo">
       <span drawer-header>Filtrar resultados</span>
@@ -57,11 +57,99 @@
   </div>
 
   <div class="curso-card">
+    <h2>Menú de acciones accesible (Action Menu)</h2>
+    <app-action-menu
+      triggerLabel="Opciones"
+      [items]="menuItems"
+      (actionSelected)="onMenuItemSelected($event)"
+    ></app-action-menu>
+  </div>
+
+  <div class="curso-card">
     <h2>Buscador con Autocompletado Accesible (p-autocomplete), InjectionToken y aria-live</h2>
     <app-search />
   </div>
 
   <div class="curso-card">
     <app-reservation-cancel />
+  </div>
+
+  <div class="div curso-card">
+    <h2>Modal apilable</h2>
+    <button type="button" (click)="stackedModalLevel.set(1)">Abrir modal</button>
+  </div>
+  @if (stackedModalLevel() >= 1) {
+    <app-stacked-modal title="Modal principal" (closed)="stackedModalLevel.set(0)">
+      <p>Puedes abrir otro modal encima de este.</p>
+      <button type="button" (click)="stackedModalLevel.set(2)">Abrir otro modal</button>
+    </app-stacked-modal>
+  }
+  @if (stackedModalLevel() === 2) {
+    <app-stacked-modal title="Segundo modal" (closed)="stackedModalLevel.set(1)">
+      <p>Al cerrar este modal, volverás al principal.</p>
+    </app-stacked-modal>
+  }
+
+  <div class="curso-card">
+    <section class="curso-container">
+      <h1>Configuración del Proyecto</h1>
+      <app-tabs [(activeTab)]="pestanaActiva" ariaLabel="Secciones de configuración">
+        <app-tab-panel id="general" label="General">
+          <p>Información básica del proyecto y nombre del sistema de diseño.</p>
+        </app-tab-panel>
+        <app-tab-panel id="accesibilidad" label="Accesibilidad">
+          <p>Reglas de contraste WCAG AA y navegación por teclado.</p>
+        </app-tab-panel>
+        <app-tab-panel id="avanzado" label="Avanzado" [disabled]="true">
+          <p>Opciones bloqueadas temporalmente.</p>
+        </app-tab-panel>
+      </app-tabs>
+    </section>
+  </div>
+
+  <div class="curso-card">
+    <button
+      type="button"
+      appTooltip="Guarda los cambios actuales en el sistema"
+      aria-label="Guardar"
+    >
+      💾 Guardar
+    </button>
+
+    <button type="button" appTooltip="Exporta los tokens en formato JSON">Exportar Tokens</button>
+  </div>
+
+  <div class="curso-card">
+    <!-- curso.html -->
+    <section class="curso-container" style="padding: 2rem">
+      <button type="button" (click)="wizardAbierto.set(true)">Nuevo proyecto (Wizard)</button>
+
+      <app-wizard-modal
+        [(isOpen)]="wizardAbierto"
+        modalTitle="Crear Design System"
+        (completed)="onWizardCompletado()"
+      >
+        <app-wizard-step title="Datos básicos" [canProceed]="nombreProyecto().trim().length >= 3">
+          <label for="proj-name">Nombre del proyecto (mín. 3 letras)</label>
+          <input
+            id="proj-name"
+            type="text"
+            [value]="nombreProyecto()"
+            (input)="nombreProyecto.set($any($event.target).value)"
+          />
+        </app-wizard-step>
+
+        <app-wizard-step title="Confirmación" [canProceed]="aceptaTerminos()">
+          <label>
+            <input
+              type="checkbox"
+              [checked]="aceptaTerminos()"
+              (change)="aceptaTerminos.set($any($event.target).checked)"
+            />
+            Acepto la estructura inicial de tokens
+          </label>
+        </app-wizard-step>
+      </app-wizard-modal>
+    </section>
   </div>
 </section>

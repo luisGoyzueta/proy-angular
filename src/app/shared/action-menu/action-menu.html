@@ -1,0 +1,39 @@
+<div class="menu-wrapper" (appClickOutside)="closeMenu(false)">
+  <button
+    #triggerBtn
+    type="button"
+    class="trigger-btn"
+    aria-haspopup="menu"
+    [attr.aria-expanded]="isOpen()"
+    [attr.aria-controls]="isOpen() ? menuId : null"
+    (click)="toggleMenu()"
+    (keydown)="onTriggerKeyDown($event)"
+  >
+    {{ triggerLabel() }} ▾
+  </button>
+
+  @if (isOpen()) {
+    <div
+      [id]="menuId"
+      class="menu-panel"
+      role="menu"
+      [attr.aria-label]="triggerLabel()"
+      (keydown)="onMenuKeyDown($event)"
+    >
+      @for (item of items(); track item.id) {
+        <button
+          #menuItemBtn
+          type="button"
+          role="menuitem"
+          class="menu-item"
+          [class.is-destructive]="item.destructive"
+          [disabled]="item.disabled"
+          tabindex="-1"
+          (click)="selectItem(item)"
+        >
+          {{ item.label }}
+        </button>
+      }
+    </div>
+  }
+</div>

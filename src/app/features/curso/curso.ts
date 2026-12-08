@@ -12,7 +12,13 @@ import { AllyPrefs } from '../../shared/ally-prefs/ally-prefs';
 import { Search } from '../search/search';
 import { ReservationCancel } from '../reservation-cancel/reservation-cancel';
 import { Drawer } from '../../shared/drawer/drawer';
-
+import { ActionMenu, type ActionMenuItem } from '../../shared/action-menu/action-menu';
+import { StackedModal } from '../../shared/stacked-modal/stacked-modal';
+import { Tabs } from '../../shared/tabs/tabs';
+import { TabPanelComponent } from '../../shared/tabs/tab-panel.component';
+import { TooltipDirective } from '../../shared/tooltip/tooltip.directive';
+import { WizardStep } from '../../shared/wizard-step/wizard-step';
+import { WizardModalComponent } from '../../shared/wizard-step/wizard-modal.component';
 @Component({
   selector: 'app-curso',
   standalone: true,
@@ -26,6 +32,13 @@ import { Drawer } from '../../shared/drawer/drawer';
     Search,
     ReservationCancel,
     Drawer,
+    ActionMenu,
+    StackedModal,
+    Tabs,
+    TabPanelComponent,
+    TooltipDirective,
+    WizardModalComponent,
+    WizardStep,
   ],
   templateUrl: './curso.html',
   styleUrl: './curso.scss',
@@ -89,5 +102,28 @@ export class Curso {
 
   applyFilters(): void {
     this.filtersOpen.set(false);
+  }
+
+  readonly menuItems: ActionMenuItem[] = [
+    { id: 'editar', label: 'Editar' },
+    { id: 'eliminar', label: 'Eliminar', destructive: true },
+    { id: 'compartir', label: 'Compartir', disabled: true },
+  ];
+
+  onMenuItemSelected(actionId: string): void {
+    console.log('Acción seleccionada:', actionId);
+  }
+
+  readonly stackedModalLevel = signal<0 | 1 | 2>(0);
+  readonly pestanaActiva = signal<string>('general');
+
+  readonly wizardAbierto = signal<boolean>(false);
+  readonly nombreProyecto = signal<string>('');
+  readonly aceptaTerminos = signal<boolean>(false);
+
+  onWizardCompletado(): void {
+    console.log('Proyecto creado:', this.nombreProyecto());
+    this.nombreProyecto.set('');
+    this.aceptaTerminos.set(false);
   }
 }
