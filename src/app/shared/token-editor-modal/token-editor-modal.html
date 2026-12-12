@@ -1,0 +1,38 @@
+@if (isOpen()) {
+  <div class="backdrop" (click)="cancel()">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+      <header class="modal-header">
+        <h3>Editar Token</h3>
+        <button type="button" class="close-btn" (click)="cancel()">✕</button>
+      </header>
+
+      <div class="fields">
+        <label>
+          Nombre
+          <input
+            type="text"
+            [value]="draft().name"
+            (input)="updateName($any($event.target).value)"
+          />
+        </label>
+
+        <label>
+          Valor CSS
+          <div class="color-input-group">
+            <span class="color-swatch" [style.background]="draft().value"></span>
+            <input
+              type="text"
+              [value]="draft().value"
+              (input)="updateValue($any($event.target).value)"
+            />
+          </div>
+        </label>
+      </div>
+
+      <footer class="modal-footer">
+        <button type="button" class="btn-secondary" (click)="cancel()">Cancelar</button>
+        <button type="button" class="btn-primary" (click)="save()">Guardar</button>
+      </footer>
+    </div>
+  </div>
+}

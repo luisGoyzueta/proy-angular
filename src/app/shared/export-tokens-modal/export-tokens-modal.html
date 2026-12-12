@@ -1,0 +1,44 @@
+@if (isOpen()) {
+  <div class="backdrop" (click)="isOpen.set(false)">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+      <header class="modal-header">
+        <h3>Exportar Design Tokens</h3>
+        <button type="button" class="close-btn" (click)="isOpen.set(false)">✕</button>
+      </header>
+
+      <div class="format-tabs">
+        <button
+          type="button"
+          class="tab-btn"
+          [class.active]="format() === 'css'"
+          (click)="format.set('css')"
+        >
+          CSS Variables
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          [class.active]="format() === 'json'"
+          (click)="format.set('json')"
+        >
+          JSON
+        </button>
+      </div>
+
+      <pre class="code-preview"><code>{{ formattedCode() }}</code></pre>
+
+      <footer class="modal-footer">
+        <button type="button" class="btn-secondary" (click)="isOpen.set(false)">Cerrar</button>
+        <button
+          type="button"
+          class="btn-primary"
+          [class.is-copied]="copyRef.copied()"
+          [appCopy]="formattedCode()"
+          #copyRef="appCopy"
+        >
+          {{ copyRef.copied() ? '¡Copiado!' : 'Copiar código' }}
+        </button>
+      </footer>
+    </div>
+  </div>
+}

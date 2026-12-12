@@ -1,0 +1,39 @@
+@if (isOpen()) {
+  <div class="backdrop" (click)="isOpen.set(false)">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+      <header class="modal-header">
+        <h3>Detalle del Componente</h3>
+        <button type="button" class="close-btn" (click)="isOpen.set(false)">✕</button>
+      </header>
+
+      @let state = detailService.state();
+
+      @if (state.loading) {
+        <div class="skeleton-group">
+          <div class="skeleton title"></div>
+          <div class="skeleton line"></div>
+          <div class="skeleton line short"></div>
+        </div>
+      } @else if (state.error) {
+        <div class="error-box">
+          <p>{{ state.error }}</p>
+          <button type="button" class="btn-retry" (click)="retry()">Reintentar</button>
+        </div>
+      } @else if (state.data; as spec) {
+        <div class="spec-body">
+          <div class="spec-top">
+            <strong>{{ spec.name }}</strong>
+            <span class="badge">v{{ spec.version }}</span>
+          </div>
+          <p class="spec-desc">{{ spec.description }}</p>
+
+          <div class="deps">
+            @for (dep of spec.dependencies; track dep) {
+              <span class="dep-chip">{{ dep }}</span>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+}

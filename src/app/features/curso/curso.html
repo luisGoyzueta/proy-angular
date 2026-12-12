@@ -92,7 +92,7 @@
 
   <div class="curso-card">
     <section class="curso-container">
-      <h1>Configuración del Proyecto</h1>
+      <h2>Configuración del Proyecto</h2>
       <app-tabs [(activeTab)]="pestanaActiva" ariaLabel="Secciones de configuración">
         <app-tab-panel id="general" label="General">
           <p>Información básica del proyecto y nombre del sistema de diseño.</p>
@@ -120,7 +120,6 @@
   </div>
 
   <div class="curso-card">
-    <!-- curso.html -->
     <section class="curso-container" style="padding: 2rem">
       <button type="button" (click)="wizardAbierto.set(true)">Nuevo proyecto (Wizard)</button>
 
@@ -151,5 +150,269 @@
         </app-wizard-step>
       </app-wizard-modal>
     </section>
+  </div>
+
+  <div class="curso-card">
+    <h2>
+      Lista Filtrable con Selección Múltiple (Signals), Servicio Store y Modal de Acción en Lote
+    </h2>
+    <div class="filter-container">
+      <input
+        class="filter-input"
+        type="text"
+        placeholder="Filtrar por nombre o categoría..."
+        [value]="store.query()"
+        (input)="store.setQuery($any($event.target).value)"
+      />
+      @if (store.selectedCount() > 0) {
+        <button class="delete-btn" type="button" (click)="modalAbierto.set(true)">
+          Eliminar ({{ store.selectedCount() }})
+        </button>
+      }
+    </div>
+    <label class="select-all-label">
+      <input
+        type="checkbox"
+        [checked]="store.allVisibleSelected()"
+        (change)="store.toggleAllVisible()"
+      />
+      Seleccionar todos los visibles
+    </label>
+    <ul class="item-list">
+      @for (item of store.filteredItems(); track item.id) {
+        <li class="item">
+          <label class="item-label">
+            <span class="item-content">
+              <input
+                type="checkbox"
+                [checked]="store.selectedIds().has(item.id)"
+                (change)="store.toggleItem(item.id)"
+              />
+              {{ item.name }}
+            </span>
+            <small style="color: #64748b">{{ item.category }}</small>
+          </label>
+        </li>
+      } @empty {
+        <li class="item-empty">Sin resultados para "{{ store.query() }}".</li>
+      }
+    </ul>
+
+    <app-batch-delete-modal
+      [(isOpen)]="modalAbierto"
+      [count]="store.selectedCount()"
+      (confirmed)="onConfirmarEliminacion()"
+    />
+  </div>
+
+  <div class="curso-card">
+    <h2>Modal Buscador con Debounce Reactivo (toObservable + switchMap + toSignal)</h2>
+    <button
+      type="button"
+      (click)="buscadorAbierto.set(true)"
+      style="
+        padding: 0.6rem 1rem;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        background: #fff;
+        cursor: pointer;
+      "
+    >
+      🔍 Buscar en el sistema...
+    </button>
+
+    @if (ultimoSeleccionado(); as item) {
+      <p style="margin-top: 1rem">
+        Seleccionaste: <strong>{{ item.title }}</strong> ({{ item.type }})
+      </p>
+    }
+
+    <app-search-modal
+      [(isOpen)]="buscadorAbierto"
+      (itemSelected)="onSeleccionarResultado($event)"
+    />
+  </div>
+
+  <div class="curso-card">
+    <h2>Modal con Formulario Dinámico (FormArray), NonNullableFormBuilder y toSignal()</h2>
+    <button
+      type="button"
+      (click)="modalInvitar.set(true)"
+      style="
+        padding: 0.55rem 1rem;
+        background: #0284c7;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+      "
+    >
+      Invitar miembros
+    </button>
+
+    @if (invitados().length > 0) {
+      <ul style="margin-top: 1rem; padding-left: 1.25rem">
+        @for (persona of invitados(); track persona.email) {
+          <li>
+            {{ persona.email }} — <strong>{{ persona.role }}</strong>
+          </li>
+        }
+      </ul>
+    }
+
+    <app-invite-team-modal [(isOpen)]="modalInvitar" (submitted)="onGuardarInvitaciones($event)" />
+  </div>
+
+  <div class="curso-card">
+    <h2>Modal Editor de Tokens con linkedSignal(), model() y defer</h2>
+    <h3>Design Tokens</h3>
+
+    <ul style="list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.5rem">
+      @for (token of tokens(); track token.id) {
+        <li
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+          "
+        >
+          <div style="display: flex; align-items: center; gap: 0.6rem">
+            <span
+              [style.background]="token.value"
+              style="width: 20px; height: 20px; border-radius: 4px; border: 1px solid #cbd5e1"
+            ></span>
+            <strong>{{ token.name }}</strong>
+            <small style="color: #64748b">{{ token.value }}</small>
+          </div>
+
+          <button
+            type="button"
+            (click)="abrirEditor(token)"
+            style="
+              padding: 0.35rem 0.75rem;
+              border: 1px solid #cbd5e1;
+              border-radius: 6px;
+              background: #fff;
+              cursor: pointer;
+            "
+          >
+            Editar
+          </button>
+        </li>
+      }
+    </ul>
+
+    @defer (when tokenSeleccionado() !== null) {
+      @if (tokenSeleccionado(); as activo) {
+        <app-token-editor-modal
+          [(isOpen)]="modalAbierto"
+          [token]="activo"
+          (saved)="onGuardarToken($event)"
+        />
+      }
+    }
+  </div>
+
+  <!-- Todo: Implement detail modal -->
+  <div class="curso-card">
+    <h2>Modal de Detalle Asíncrono con Caché en Servicio (Signals), Estado de Carga y Reintento</h2>
+    <button
+      type="button"
+      (click)="verDetalle('btn')"
+      style="
+        padding: 0.55rem 1rem;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        background: #fff;
+        cursor: pointer;
+      "
+    >
+      Ver Button Primary
+    </button>
+
+    <button
+      type="button"
+      (click)="verDetalle('modal')"
+      style="
+        padding: 0.55rem 1rem;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        background: #fff;
+        cursor: pointer;
+      "
+    >
+      Ver Modal Dialog
+    </button>
+
+    <button
+      type="button"
+      (click)="verDetalle('broken')"
+      style="
+        padding: 0.55rem 1rem;
+        border: 1px solid #fecaca;
+        border-radius: 6px;
+        background: #fef2f2;
+        color: #b91c1c;
+        cursor: pointer;
+      "
+    >
+      Probar Error
+    </button>
+
+    <app-detail-modal [(isOpen)]="modalAbierto" [itemId]="idSeleccionado()" />
+  </div>
+
+  <div class="curso-card">
+    <h2>
+      Modal de Cotización con Signal Store, Cálculos Derivados (computed) y Persistencia en
+      localStorage
+    </h2>
+    <div class="header-modal-cotizacion">
+      <h3 style="margin: 0">Servicios Disponibles</h3>
+      <button class="btn-primary" type="button" (click)="modalAbierto.set(true)">
+        Ver cotización ({{ quoteStore.totalItems() }})
+      </button>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 0.5rem">
+      @for (srv of servicios; track srv.id) {
+        <div class="servicio-item">
+          <span
+            ><strong>{{ srv.name }}</strong> — ${{ srv.price }}</span
+          >
+          <button class="btn-secondary" type="button" (click)="quoteStore.addItem(srv)">
+            + Agregar
+          </button>
+        </div>
+      }
+    </div>
+
+    <app-quote-modal [(isOpen)]="modalAbierto" />
+  </div>
+
+  <!-- TODO: Implement export modal -->
+  <div class="curso-card">
+    <h2>
+      Modal Exportador de Tokens con computed(), Directiva appCopy (exportAs) y Signal Temporal
+    </h2>
+    <button
+      type="button"
+      (click)="modalExportar.set(true)"
+      style="
+        padding: 0.55rem 1rem;
+        background: #0f172a;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+      "
+    >
+      Exportar Tokens
+    </button>
+
+    <app-export-tokens-modal [(isOpen)]="modalExportar" [tokens]="tokens()" />
   </div>
 </section>

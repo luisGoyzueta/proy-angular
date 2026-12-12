@@ -1,0 +1,32 @@
+@if (isOpen()) {
+  <div class="backdrop" (click)="close()">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+      <div class="search-bar">
+        <input
+          type="text"
+          placeholder="Buscar en el sistema de diseño..."
+          [value]="query()"
+          (input)="query.set($any($event.target).value)"
+        />
+        <button type="button" class="close-btn" (click)="close()">✕</button>
+      </div>
+
+      <div class="results-area">
+        @if (searchState().loading) {
+          <p class="status-text">Buscando...</p>
+        } @else if (query().trim() === '') {
+          <p class="status-text">Escribe para buscar componentes, tokens o patrones.</p>
+        } @else {
+          @for (item of searchState().items; track item.id) {
+            <button type="button" class="result-row" (click)="selectItem(item)">
+              <span class="result-title">{{ item.title }}</span>
+              <span class="result-type">{{ item.type }}</span>
+            </button>
+          } @empty {
+            <p class="status-text">No hay resultados para "{{ query() }}".</p>
+          }
+        }
+      </div>
+    </div>
+  </div>
+}

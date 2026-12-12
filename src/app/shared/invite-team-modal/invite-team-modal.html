@@ -1,0 +1,47 @@
+@if (isOpen()) {
+  <div class="backdrop" (click)="close()">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+      <header class="modal-header">
+        <h3>Invitar al equipo</h3>
+        <button type="button" class="close-btn" (click)="close()">✕</button>
+      </header>
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        <div formArrayName="invites" class="rows-list">
+          @for (group of invites.controls; track group; let i = $index) {
+            <div [formGroupName]="i" class="invite-row">
+              <input
+                type="email"
+                formControlName="email"
+                placeholder="correo@empresa.com"
+                class="input-email"
+              />
+
+              <select formControlName="role" class="select-role">
+                <option value="editor">Editor</option>
+                <option value="viewer">Viewer</option>
+              </select>
+
+              @if (invites.length > 1) {
+                <button type="button" class="btn-remove" (click)="removeRow(i)">✕</button>
+              }
+            </div>
+          }
+        </div>
+
+        <button type="button" class="btn-add" (click)="addRow()">+ Agregar persona</button>
+
+        <footer class="modal-footer">
+          <span class="summary-text">
+            {{ invites.length }} {{ invites.length === 1 ? 'invitación' : 'invitaciones' }}
+          </span>
+
+          <div class="footer-actions">
+            <button type="button" class="btn-secondary" (click)="close()">Cancelar</button>
+            <button type="submit" class="btn-primary" [disabled]="!isFormValid()">Enviar</button>
+          </div>
+        </footer>
+      </form>
+    </div>
+  </div>
+}

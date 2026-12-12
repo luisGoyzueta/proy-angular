@@ -1,0 +1,53 @@
+@if (isOpen()) {
+  <div class="backdrop" (click)="isOpen.set(false)">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+      <header class="modal-header">
+        <h3>Resumen de Cotización ({{ store.totalItems() }})</h3>
+        <button type="button" class="close-btn" (click)="isOpen.set(false)">✕</button>
+      </header>
+
+      <div class="items-list">
+        @for (item of store.items(); track item.id) {
+          <div class="item-row">
+            <div>
+              <div class="item-name">{{ item.name }}</div>
+              <small class="item-price">{{ item.price | currency: 'USD' }} c/u</small>
+            </div>
+
+            <div class="qty-controls">
+              <button type="button" (click)="store.updateQty(item.id, -1)">-</button>
+              <span>{{ item.qty }}</span>
+              <button type="button" (click)="store.updateQty(item.id, 1)">+</button>
+            </div>
+          </div>
+        } @empty {
+          <p class="empty-msg">Tu cotización está vacía.</p>
+        }
+      </div>
+
+      @if (store.totalItems() > 0) {
+        <div class="summary-box">
+          <div class="summary-line">
+            <span>Subtotal</span>
+            <span>{{ store.subtotal() | currency: 'USD' }}</span>
+          </div>
+          @if (store.discount() > 0) {
+            <div class="summary-line discount">
+              <span>Descuento (15%)</span>
+              <span>-{{ store.discount() | currency: 'USD' }}</span>
+            </div>
+          }
+          <div class="summary-line total">
+            <strong>Total</strong>
+            <strong>{{ store.total() | currency: 'USD' }}</strong>
+          </div>
+        </div>
+
+        <footer class="modal-footer">
+          <button type="button" class="btn-secondary" (click)="store.clear()">Vaciar</button>
+          <button type="button" class="btn-primary" (click)="isOpen.set(false)">Continuar</button>
+        </footer>
+      }
+    </div>
+  </div>
+}

@@ -19,6 +19,17 @@ import { TabPanelComponent } from '../../shared/tabs/tab-panel.component';
 import { TooltipDirective } from '../../shared/tooltip/tooltip.directive';
 import { WizardStep } from '../../shared/wizard-step/wizard-step';
 import { WizardModalComponent } from '../../shared/wizard-step/wizard-modal.component';
+import { CatalogStore } from '../../shared/batch-delete-modal/catalog.store';
+import { BatchDeleteModal } from '../../shared/batch-delete-modal/batch-delete-modal';
+import { SearchModal } from '../../shared/search-modal/search-modal';
+import { SearchResult } from '../../core/services/search.service';
+import { InviteEntry } from '../../shared/invite-team-modal/invite-team-modal';
+import { InviteTeamModal } from '../../shared/invite-team-modal/invite-team-modal';
+import { DesignToken, TokenEditorModal } from '../../shared/token-editor-modal/token-editor-modal';
+import { DetailModal } from '../../shared/detail-modal/detail-modal';
+import { QuoteStore } from '../../core/services/quote.store';
+import { QuoteModal } from '../../shared/quote-modal/quote-modal';
+import { ExportTokensModal, TokenItem } from '../../shared/export-tokens-modal/export-tokens-modal';
 @Component({
   selector: 'app-curso',
   standalone: true,
@@ -39,6 +50,13 @@ import { WizardModalComponent } from '../../shared/wizard-step/wizard-modal.comp
     TooltipDirective,
     WizardModalComponent,
     WizardStep,
+    BatchDeleteModal,
+    SearchModal,
+    InviteTeamModal,
+    TokenEditorModal,
+    DetailModal,
+    QuoteModal,
+    ExportTokensModal,
   ],
   templateUrl: './curso.html',
   styleUrl: './curso.scss',
@@ -126,4 +144,62 @@ export class Curso {
     this.nombreProyecto.set('');
     this.aceptaTerminos.set(false);
   }
+
+  readonly store = inject(CatalogStore);
+  readonly modalAbierto = signal<boolean>(false);
+
+  onConfirmarEliminacion(): void {
+    this.store.deleteSelected();
+  }
+
+  readonly buscadorAbierto = signal<boolean>(false);
+  readonly ultimoSeleccionado = signal<SearchResult | null>(null);
+
+  onSeleccionarResultado(item: SearchResult): void {
+    this.ultimoSeleccionado.set(item);
+  }
+
+  readonly modalInvitar = signal<boolean>(false);
+  readonly invitados = signal<InviteEntry[]>([]);
+
+  onGuardarInvitaciones(lista: InviteEntry[]): void {
+    this.invitados.update((actual) => [...actual, ...lista]);
+  }
+
+  readonly tokens = signal<DesignToken[]>([
+    { id: 't1', name: 'color-primary', value: '#0284c7' },
+    { id: 't2', name: 'color-danger', value: '#dc2626' },
+    { id: 't3', name: 'color-surface', value: '#f8fafc' },
+  ]);
+
+  //readonly modalAbierto = signal<boolean>(false);
+  readonly tokenSeleccionado = signal<DesignToken | null>(null);
+  abrirEditor(token: DesignToken): void {
+    this.tokenSeleccionado.set(token);
+    this.modalAbierto.set(true);
+  }
+  onGuardarToken(actualizado: DesignToken): void {
+    this.tokens.update((lista) => lista.map((t) => (t.id === actualizado.id ? actualizado : t)));
+  }
+
+  //readonly modalAbierto = signal<boolean>(false);
+  readonly idSeleccionado = signal<string | null>(null);
+  verDetalle(id: string): void {
+    this.idSeleccionado.set(id);
+    this.modalAbierto.set(true);
+  }
+
+  readonly quoteStore = inject(QuoteStore);
+  readonly servicios = [
+    { id: 's1', name: 'Auditoría UX/UI', price: 120 },
+    { id: 's2', name: 'Sistema de Diseño Figma', price: 150 },
+    { id: 's3', name: 'Maquetación Angular', price: 90 },
+  ];
+
+  readonly modalExportar = signal<boolean>(false);
+  readonly tokensv2 = signal<TokenItem[]>([
+    { name: 'color-primary', value: '#0284c7' },
+    { name: 'color-surface', value: '#f8fafc' },
+    { name: 'radius-md', value: '12px' },
+  ]);
 }
