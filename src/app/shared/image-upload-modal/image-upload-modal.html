@@ -1,0 +1,45 @@
+@if (isOpen()) {
+  <div class="backdrop" (click)="close()">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+      <header class="modal-header">
+        <h3>Subir imagen</h3>
+        <button type="button" class="close-btn" (click)="close()">✕</button>
+      </header>
+
+      @if (previewUrl(); as url) {
+        <div class="preview-box">
+          <img [src]="url" alt="Vista previa" class="preview-img" />
+          <div class="preview-meta">
+            <span>{{ selectedFile()?.name }}</span>
+            <button type="button" class="btn-link" (click)="clearSelection()">
+              Cambiar imagen
+            </button>
+          </div>
+        </div>
+      } @else {
+        <label
+          class="dropzone"
+          [class.dragging]="isDragging()"
+          (dragover)="onDragOver($event)"
+          (dragleave)="isDragging.set(false)"
+          (drop)="onDrop($event)"
+        >
+          <input type="file" accept="image/*" hidden (change)="onFileInput($event)" />
+          <span class="drop-title">Arrastra una imagen aquí o haz clic</span>
+          <small class="drop-hint">PNG, JPG o WEBP (máx. {{ maxSizeMb() }} MB)</small>
+        </label>
+      }
+
+      @if (error(); as errMsg) {
+        <p class="error-msg">{{ errMsg }}</p>
+      }
+
+      <footer class="modal-footer">
+        <button type="button" class="btn-secondary" (click)="close()">Cancelar</button>
+        <button type="button" class="btn-primary" [disabled]="!selectedFile()" (click)="confirm()">
+          Usar imagen
+        </button>
+      </footer>
+    </div>
+  </div>
+}

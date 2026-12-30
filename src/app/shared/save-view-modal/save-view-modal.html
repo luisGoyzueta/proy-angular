@@ -1,0 +1,30 @@
+@if (isOpen()) {
+  <div class="backdrop" (click)="close()">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+      <header class="modal-header">
+        <h3>Guardar vista actual</h3>
+        <button type="button" class="close-btn" (click)="close()">✕</button>
+      </header>
+
+      <p class="summary">
+        Filtros incluidos: <strong>{{ summary() }}</strong>
+      </p>
+
+      <form (submit)="onSubmit($event)">
+        <input
+          type="text"
+          placeholder="Nombre de la vista (ej. Pendientes UI)"
+          [value]="viewName()"
+          (input)="viewName.set($any($event.target).value)"
+        />
+
+        <footer class="modal-footer">
+          <button type="button" class="btn-secondary" (click)="close()">Cancelar</button>
+          <button type="submit" class="btn-primary" [disabled]="!viewName().trim()">
+            Guardar vista
+          </button>
+        </footer>
+      </form>
+    </div>
+  </div>
+}

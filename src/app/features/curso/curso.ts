@@ -30,6 +30,19 @@ import { DetailModal } from '../../shared/detail-modal/detail-modal';
 import { QuoteStore } from '../../core/services/quote.store';
 import { QuoteModal } from '../../shared/quote-modal/quote-modal';
 import { ExportTokensModal, TokenItem } from '../../shared/export-tokens-modal/export-tokens-modal';
+import { THEME_DEFAULTS, ThemeService } from '../../core/services/theme.service';
+import { ThemeModal } from '../../shared/theme-modal/theme-modal';
+import { ImageUploadModal } from '../../shared/image-upload-modal/image-upload-modal';
+import { Accordion } from '../../shared/accordion/accordion';
+import { AccordionItem } from '../../shared/accordion/accordion-item';
+import { LayoutHistoryStore } from '../../core/services/layout-history.store';
+import { LayoutEditorModal } from '../../shared/layout-editor-modal/layout-editor-modal';
+import { FilterStore } from '../../core/services/filter.store';
+import { SaveViewModal } from '../../shared/save-view-modal/save-view-modal';
+import { ComponentRow, PaginationStore } from '../../core/services/pagination.store';
+import { RowDetailModal } from '../../shared/row-detail-modal/row-detail-modal';
+import { BookingModal, BookingPayload } from '../../shared/booking-modal/booking-modal';
+
 @Component({
   selector: 'app-curso',
   standalone: true,
@@ -57,6 +70,20 @@ import { ExportTokensModal, TokenItem } from '../../shared/export-tokens-modal/e
     DetailModal,
     QuoteModal,
     ExportTokensModal,
+    ThemeModal,
+    ImageUploadModal,
+    Accordion,
+    AccordionItem,
+    LayoutEditorModal,
+    SaveViewModal,
+    RowDetailModal,
+    BookingModal,
+  ],
+  providers: [
+    {
+      provide: THEME_DEFAULTS,
+      useValue: { defaultMode: 'light', defaultAccent: '#7c3aed' },
+    },
   ],
   templateUrl: './curso.html',
   styleUrl: './curso.scss',
@@ -202,4 +229,44 @@ export class Curso {
     { name: 'color-surface', value: '#f8fafc' },
     { name: 'radius-md', value: '12px' },
   ]);
+
+  readonly themeService = inject(ThemeService);
+  readonly modalTema = signal<boolean>(false);
+
+  readonly modalSubida = signal<boolean>(false);
+  readonly archivoSubido = signal<string | null>(null);
+
+  onImagenSubida(file: File): void {
+    const sizeKb = (file.size / 1024).toFixed(1);
+    this.archivoSubido.set(`${file.name} (${sizeKb} KB)`);
+  }
+
+  readonly permitirMultiples = signal<boolean>(false);
+  readonly seccionesAbiertas = signal<string[]>(['tokens']);
+
+  readonly historyStore = inject(LayoutHistoryStore);
+  readonly editorAbierto = signal<boolean>(false);
+
+  readonly filterStore = inject(FilterStore);
+  readonly modalGuardar = signal<boolean>(false);
+
+  onVistaGuardada(nombre: string): void {
+    this.filterStore.saveCurrentView(nombre);
+  }
+
+  readonly storev2 = inject(PaginationStore);
+  readonly modalDetalle = signal<boolean>(false);
+  readonly filaSeleccionada = signal<ComponentRow | null>(null);
+
+  abrirDetalle(row: ComponentRow): void {
+    this.filaSeleccionada.set(row);
+    this.modalDetalle.set(true);
+  }
+
+  readonly modalReserva = signal<boolean>(false);
+  readonly ultimaReserva = signal<BookingPayload | null>(null);
+
+  onConfirmarReserva(data: BookingPayload): void {
+    this.ultimaReserva.set(data);
+  }
 }

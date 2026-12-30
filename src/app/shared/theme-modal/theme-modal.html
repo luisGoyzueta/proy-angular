@@ -1,0 +1,51 @@
+@if (isOpen()) {
+  <div class="backdrop" (click)="isOpen.set(false)">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+      <header class="modal-header">
+        <h3>Apariencia</h3>
+        <button type="button" class="close-btn" (click)="isOpen.set(false)">✕</button>
+      </header>
+
+      <div class="section">
+        <span class="label">Modo</span>
+        <div class="mode-group">
+          <button
+            type="button"
+            class="mode-btn"
+            [class.active]="themeService.mode() === 'light'"
+            (click)="themeService.setMode('light')"
+          >
+            Claro
+          </button>
+          <button
+            type="button"
+            class="mode-btn"
+            [class.active]="themeService.mode() === 'dark'"
+            (click)="themeService.setMode('dark')"
+          >
+            Oscuro
+          </button>
+        </div>
+      </div>
+
+      <div class="section">
+        <span class="label">Color de acento</span>
+        <div class="swatch-row">
+          @for (color of accents; track color) {
+            <button
+              type="button"
+              class="swatch"
+              [style.background]="color"
+              [class.selected]="themeService.accent() === color"
+              (click)="themeService.setAccent(color)"
+            ></button>
+          }
+        </div>
+      </div>
+
+      <footer class="modal-footer">
+        <button type="button" class="btn-primary" (click)="isOpen.set(false)">Listo</button>
+      </footer>
+    </div>
+  </div>
+}

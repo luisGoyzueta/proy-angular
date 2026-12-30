@@ -1,0 +1,51 @@
+@if (isOpen()) {
+  <div class="backdrop" (click)="isOpen.set(false)">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+      <header class="modal-header">
+        <h3>Editor de Bloques</h3>
+        <div class="history-actions">
+          <button
+            type="button"
+            class="btn-tool"
+            [disabled]="!store.canUndo()"
+            (click)="store.undo()"
+          >
+            ↶ Deshacer
+          </button>
+          <button
+            type="button"
+            class="btn-tool"
+            [disabled]="!store.canRedo()"
+            (click)="store.redo()"
+          >
+            ↷ Rehacer
+          </button>
+          <button type="button" class="close-btn" (click)="isOpen.set(false)">✕</button>
+        </div>
+      </header>
+
+      <form class="add-form" (submit)="onAdd($event)">
+        <input
+          type="text"
+          placeholder="Ej. Footer, Pricing Grid..."
+          [value]="newLabel()"
+          (input)="newLabel.set($any($event.target).value)"
+        />
+        <button type="submit" class="btn-primary">Agregar</button>
+      </form>
+
+      <ul class="blocks-list">
+        @for (block of store.blocks(); track block.id) {
+          <li class="block-item">
+            <span>{{ block.label }}</span>
+            <button type="button" class="btn-remove" (click)="store.removeBlock(block.id)">
+              Quitar
+            </button>
+          </li>
+        } @empty {
+          <li class="empty-msg">Sin bloques en el layout.</li>
+        }
+      </ul>
+    </div>
+  </div>
+}

@@ -1,0 +1,20 @@
+@if (isOpen() && item(); as row) {
+  <div class="backdrop" (click)="isOpen.set(false)">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+      <header class="modal-header">
+        <h3>{{ row.name }}</h3>
+        <button type="button" class="close-btn" (click)="isOpen.set(false)">✕</button>
+      </header>
+
+      <div class="detail-grid">
+        <div><span class="label">ID:</span> {{ row.id }}</div>
+        <div><span class="label">Estado:</span> {{ row.status }}</div>
+        <div><span class="label">Responsable:</span> {{ row.owner }}</div>
+      </div>
+
+      <footer class="modal-footer">
+        <button type="button" class="btn-primary" (click)="isOpen.set(false)">Cerrar</button>
+      </footer>
+    </div>
+  </div>
+}

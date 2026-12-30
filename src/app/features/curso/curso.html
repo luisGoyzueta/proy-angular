@@ -415,4 +415,397 @@
 
     <app-export-tokens-modal [(isOpen)]="modalExportar" [tokens]="tokens()" />
   </div>
+
+  <!-- Todo: Modal de Preferencias -->
+  <div class="curso-card">
+    <h2>
+      Modal de Preferencias de Tema con InjectionToken Opcional, Signals y CSS Custom Properties
+    </h2>
+  </div>
+  <div
+    [style.background]="themeService.mode() === 'dark' ? '#0f172a' : '#f8fafc'"
+    [style.color]="themeService.mode() === 'dark' ? '#f8fafc' : '#0f172a'"
+    style="
+      padding: 2rem;
+      border-radius: 12px;
+      max-width: 480px;
+      margin: 2rem auto;
+      font-family: sans-serif;
+      transition: background 0.2s;
+    "
+  >
+    <h3 style="margin-top: 0">Vista Previa del Tema</h3>
+    <p>
+      Modo actual: <strong>{{ themeService.mode() }}</strong>
+    </p>
+
+    <button
+      type="button"
+      (click)="modalTema.set(true)"
+      style="
+        background: var(--app-accent, #0284c7);
+        color: #fff;
+        border: none;
+        padding: 0.55rem 1rem;
+        border-radius: 6px;
+        cursor: pointer;
+      "
+    >
+      Personalizar apariencia
+    </button>
+    <app-theme-modal [(isOpen)]="modalTema" />
+  </div>
+
+  <!--  Todo:  Modal de Carga de Imagen -->
+  <div class="curso-card">
+    <h2>Modal de Carga de Imagen con Drag & Drop, URL.createObjectURL y Limpieza con onCleanup</h2>
+    <button
+      type="button"
+      (click)="modalSubida.set(true)"
+      style="
+        padding: 0.55rem 1rem;
+        background: #0284c7;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+      "
+    >
+      Subir portada
+    </button>
+
+    @if (archivoSubido(); as info) {
+      <p style="margin-top: 1rem">
+        Archivo listo: <strong>{{ info }}</strong>
+      </p>
+    }
+
+    <app-image-upload-modal
+      [(isOpen)]="modalSubida"
+      [maxSizeMb]="3"
+      (uploaded)="onImagenSubida($event)"
+    />
+  </div>
+
+  <div class="curso-card">
+    <h2>Acordeón Composable con InjectionToken (useExisting), model() y Modo Único/Múltiple</h2>
+    <label style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem">
+      <input
+        type="checkbox"
+        [checked]="permitirMultiples()"
+        (change)="permitirMultiples.set($any($event.target).checked)"
+      />
+      Permitir múltiples secciones abiertas
+    </label>
+
+    <app-accordion [multiple]="permitirMultiples()" [(expandedIds)]="seccionesAbiertas">
+      <app-accordion-item id="tokens" title="1. Design Tokens">
+        Define colores, espaciados y tipografías como fuente única de verdad.
+      </app-accordion-item>
+
+      <app-accordion-item id="componentes" title="2. Componentes Standalone">
+        Encapsulan su propia plantilla, estilos y dependencias sin NgModules.
+      </app-accordion-item>
+
+      <app-accordion-item id="signals" title="3. Reactividad con Signals">
+        Actualizan solo las partes de la vista que dependen de cada valor.
+      </app-accordion-item>
+    </app-accordion>
+  </div>
+
+  <div class="curso-card">
+    <h2>Editor en Modal con Historial Undo/Redo (Signals + computed)</h2>
+    <div
+      style="
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+      "
+    >
+      <h3 style="margin: 0">Estructura del Layout</h3>
+      <button
+        type="button"
+        (click)="editorAbierto.set(true)"
+        style="
+          padding: 0.5rem 1rem;
+          background: #0284c7;
+          color: #fff;
+          border: none;
+          border-radius: 6px;
+          cursor: pointer;
+        "
+      >
+        Editar bloques ({{ historyStore.blocks().length }})
+      </button>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 0.4rem">
+      @for (block of historyStore.blocks(); track block.id) {
+        <div style="padding: 0.65rem 0.9rem; background: #f1f5f9; border-radius: 6px">
+          {{ block.label }}
+        </div>
+      }
+    </div>
+
+    <app-layout-editor-modal [(isOpen)]="editorAbierto" />
+  </div>
+
+  <div class="curso-card">
+    <h2>
+      Sistema de Filtros con Chips Reactivos, Vistas Guardadas y Modal de Preset (Signals +
+      computed)
+    </h2>
+    <div style="display: flex; gap: 0.5rem; margin-bottom: 0.75rem">
+      <select
+        [value]="filterStore.category()"
+        (change)="filterStore.setCategory($any($event.target).value)"
+        style="padding: 0.45rem; border: 1px solid #cbd5e1; border-radius: 6px"
+      >
+        <option value="all">Todas las categorías</option>
+        <option value="UI">UI</option>
+        <option value="Frontend">Frontend</option>
+      </select>
+
+      <select
+        [value]="filterStore.status()"
+        (change)="filterStore.setStatus($any($event.target).value)"
+        style="padding: 0.45rem; border: 1px solid #cbd5e1; border-radius: 6px"
+      >
+        <option value="all">Todos los estados</option>
+        <option value="todo">Pendiente</option>
+        <option value="done">Completado</option>
+      </select>
+
+      <button
+        type="button"
+        [disabled]="filterStore.activeChips().length === 0"
+        (click)="modalGuardar.set(true)"
+        style="
+          margin-left: auto;
+          padding: 0.45rem 0.9rem;
+          background: #0284c7;
+          color: #fff;
+          border: none;
+          border-radius: 6px;
+          cursor: pointer;
+        "
+      >
+        Guardar vista
+      </button>
+    </div>
+
+    @if (filterStore.activeChips().length > 0) {
+      <div style="display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem">
+        @for (chip of filterStore.activeChips(); track chip.key) {
+          <button
+            type="button"
+            (click)="filterStore.clearFilter(chip.key)"
+            style="
+              background: #e0f2fe;
+              color: #0369a1;
+              border: none;
+              padding: 0.25rem 0.65rem;
+              border-radius: 99px;
+              font-size: 0.8rem;
+              cursor: pointer;
+            "
+          >
+            {{ chip.label }} ✕
+          </button>
+        }
+      </div>
+    }
+
+    @if (filterStore.savedViews().length > 0) {
+      <div style="display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem">
+        <small style="color: #64748b; align-self: center">Vistas:</small>
+        @for (view of filterStore.savedViews(); track view.id) {
+          <button
+            type="button"
+            (click)="filterStore.applyView(view)"
+            style="
+              background: #f1f5f9;
+              color: #0f172a;
+              border: 1px solid #cbd5e1;
+              padding: 0.25rem 0.65rem;
+              border-radius: 6px;
+              font-size: 0.8rem;
+              cursor: pointer;
+            "
+          >
+            {{ view.name }}
+          </button>
+        }
+      </div>
+    }
+
+    <ul
+      style="
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      "
+    >
+      @for (task of filterStore.filteredItems(); track task.id) {
+        <li
+          style="
+            padding: 0.7rem 0.9rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+          "
+        >
+          <span>{{ task.title }}</span>
+          <small style="color: #64748b">{{ task.category }} · {{ task.status }}</small>
+        </li>
+      } @empty {
+        <li style="color: #64748b">No hay tareas que coincidan con los filtros.</li>
+      }
+    </ul>
+
+    <app-save-view-modal
+      [(isOpen)]="modalGuardar"
+      [summary]="filterStore.filterSummary()"
+      (saved)="onVistaGuardada($event)"
+    />
+  </div>
+
+  <div class="curso-card">
+    <h2>Paginador Reactivo con linkedSignal (source/computation), computed() y Modal de Detalle</h2>
+    <div
+      style="
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+      "
+    >
+      <h3 style="margin: 0">Catálogo Paginado</h3>
+
+      <label style="font-size: 0.85rem; color: #475569">
+        Por página:
+        <select
+          [value]="storev2.pageSize()"
+          (change)="storev2.setPageSize($any($event.target).value)"
+          style="
+            margin-left: 0.35rem;
+            padding: 0.3rem 0.5rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+          "
+        >
+          <option value="3">3</option>
+          <option value="5">5</option>
+          <option value="10">10</option>
+        </select>
+      </label>
+    </div>
+
+    <ul
+      style="
+        list-style: none;
+        padding: 0;
+        margin: 0 0 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      "
+    >
+      @for (row of storev2.paginatedItems(); track row.id) {
+        <li>
+          <button
+            type="button"
+            (click)="abrirDetalle(row)"
+            style="
+              width: 100%;
+              padding: 0.75rem 1rem;
+              border: 1px solid #e2e8f0;
+              border-radius: 8px;
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              cursor: pointer;
+              background: #fff;
+              text-align: left;
+              font: inherit;
+            "
+          >
+            <strong>{{ row.name }}</strong>
+            <small style="color: #64748b">{{ row.status }} · {{ row.owner }}</small>
+          </button>
+        </li>
+      }
+    </ul>
+
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <button
+        type="button"
+        [disabled]="!storev2.hasPrev()"
+        (click)="storev2.prevPage()"
+        style="
+          padding: 0.4rem 0.9rem;
+          border: 1px solid #cbd5e1;
+          border-radius: 6px;
+          background: #fff;
+          cursor: pointer;
+        "
+      >
+        ← Anterior
+      </button>
+
+      <span style="font-size: 0.875rem; color: #475569">
+        Página <strong>{{ storev2.currentPage() }}</strong> de {{ storev2.totalPages() }}
+      </span>
+
+      <button
+        type="button"
+        [disabled]="!storev2.hasNext()"
+        (click)="storev2.nextPage()"
+        style="
+          padding: 0.4rem 0.9rem;
+          border: 1px solid #cbd5e1;
+          border-radius: 6px;
+          background: #fff;
+          cursor: pointer;
+        "
+      >
+        Siguiente →
+      </button>
+    </div>
+
+    <app-row-detail-modal [(isOpen)]="modalDetalle" [item]="filaSeleccionada()" />
+  </div>
+
+  <div class="curso-card">
+    <h2>
+      Control Personalizado (ControlValueAccessor) con Signals dentro de un Modal con ReactiveForms
+    </h2>
+    <button
+      type="button"
+      (click)="modalReserva.set(true)"
+      style="
+        padding: 0.55rem 1rem;
+        background: #0284c7;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+      "
+    >
+      Elegir plan
+    </button>
+
+    @if (ultimaReserva(); as res) {
+      <p style="margin-top: 1rem">
+        Cliente: <strong>{{ res.clientName }}</strong> — Plan: <strong>{{ res.plan }}</strong>
+      </p>
+    }
+
+    <app-booking-modal [(isOpen)]="modalReserva" (confirmed)="onConfirmarReserva($event)" />
+  </div>
 </section>

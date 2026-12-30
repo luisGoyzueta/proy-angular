@@ -1,0 +1,27 @@
+@if (isOpen()) {
+  <div class="backdrop" (click)="close()">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+      <header class="modal-header">
+        <h3>Nueva Suscripción</h3>
+        <button type="button" class="close-btn" (click)="close()">✕</button>
+      </header>
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" class="form-body">
+        <label class="field">
+          <span>Nombre del cliente</span>
+          <input type="text" formControlName="clientName" placeholder="Ej. Estudio Norte" />
+        </label>
+
+        <div class="field">
+          <span>Plan seleccionado</span>
+          <app-segmented-control formControlName="plan" [options]="planOptions" />
+        </div>
+
+        <footer class="modal-footer">
+          <button type="button" class="btn-secondary" (click)="close()">Cancelar</button>
+          <button type="submit" class="btn-primary" [disabled]="form.invalid">Confirmar</button>
+        </footer>
+      </form>
+    </div>
+  </div>
+}
